@@ -1,12 +1,16 @@
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import {MyTabBar} from '@/components/MyTabBar'
+import { Tabs } from 'expo-router';
+import React from 'react';
 
-const Tab = createBottomTabNavigator();
-
-function MyTabs() {
+const MyTabs = () => {
   return (
-    <Tab.Navigator>
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Profile" component={ProfileScreen} />
-    </Tab.Navigator>
+    <Tabs tabBar={(props) => <MyTabBar {...props} />} style={{ flex: 1 , alignItems: 'center'}}>
+      <Tabs.Screen name="index" options={{title: "Home"}}/>
+      <Tabs.Screen name="explore" options={{title: "Explore"}}/>
+      <Tabs.Screen name="profile" options={{title: "Profile"}}/>
+    </Tabs>
+    
   );
 }
+
+export default MyTabs
